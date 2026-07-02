@@ -1,0 +1,17 @@
+# Credenciales y configuracion privada
+.env
+.env.*
+!.env.example
+config.local.php
+
+# Archivos generados por el servidor
+*.log
+logs/
+tmp/
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+

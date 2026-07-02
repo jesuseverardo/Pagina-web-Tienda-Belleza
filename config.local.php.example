@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * Copia este archivo como config.local.php y completa tus datos reales.
+ * config.local.php esta ignorado por Git y nunca debe subirse al repositorio.
+ */
+return [
+    'DB_HOST' => 'localhost',
+    'DB_PORT' => '3306',
+    'DB_NAME' => 'tienda_belleza',
+    'DB_USER' => 'usuario_base_de_datos',
+    'DB_PASSWORD' => 'contraseña_base_de_datos',
+
+    'MAIL_METHOD' => 'mail', // Usa "smtp" para enviar mediante SMTP.
+    'MAIL_FROM' => 'no-reply@example.com',
+    'MAIL_FROM_NAME' => 'Tienda de Belleza',
+    'SMTP_HOST' => 'smtp.gmail.com',
+    'SMTP_PORT' => '465',
+    'SMTP_SECURE' => 'ssl',
+    'SMTP_USER' => 'cuenta@example.com',
+    'SMTP_PASSWORD' => 'contraseña_de_aplicacion',
+];
+

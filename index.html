@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Belleza – Catálogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playwrite+GB+J:ital,wght@0,100..400;1,100..400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style_tienda_belleza.css?v=20260606-pedidos">
+</head>
+<body class="sin-sesion">
+
+    <!-- Pantalla inicial: primero aparece el login -->
+    <section id="login" class="contenedor sombra pantalla-login">
+        <h2>Inicia sesión</h2>
+        <p class="texto-login">Ingresa con tu cuenta o registra una nueva usando tu nombre, correo y contraseña.</p>
+
+        <form id="formLogin" class="formulario" method="post">
+            <label for="nombre-login">Nombre</label>
+            <input type="text" id="nombre-login" name="nombre" placeholder="Ingresa tu nombre" required>
+
+            <label for="correo-login">Correo electrónico</label>
+            <input type="email" id="correo-login" name="correo" placeholder="Ingresa tu correo" required>
+
+            <label for="password-login">Contraseña</label>
+            <input type="password" id="password-login" name="password" placeholder="Ingresa tu contraseña" required>
+
+            <button type="submit">Confirmar</button>
+            <p id="mensajeLogin" class="mensaje-login"></p>
+        </form>
+    </section>
+
+    <!-- Todo lo siguiente se muestra hasta que el usuario inicia sesión -->
+    <header class="header-container requiere-login">
+        <nav class="navegacion-principal">
+            <a href="#inicio">Inicio</a>
+            <a href="#catalogo">Catálogo</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contáctanos</a>
+        </nav>
+
+        <section class="hero" id="inicio">
+            <div class="hero-overlay">
+                <h1 class="hero-titulo">¡Bienvenidx a la página oficial de Tienda de Belleza!</h1>
+                <p class="hero-subtitulo">— El lugar favorito de las girls —</p>
+                <p class="hero-ubicacion">Coyotepec, Centro</p>
+            </div>
+        </section>
+    </header>
+
+    <main class="contenedor sombra requiere-login">
+        <section class="filtros">
+            <input type="text" id="buscador" placeholder="Buscar producto..." autocomplete="off">
+
+            <select id="filtroCategoria">
+                <option value="todos">Todas las categorías</option>
+            </select>
+
+            <select id="filtroOrden">
+                <option value="normal">Orden normal</option>
+                <option value="precio_asc">Menor precio</option>
+                <option value="precio_desc">Mayor precio</option>
+            </select>
+
+            <label class="filtro-disponibles">
+                <input type="checkbox" id="soloDisponibles">
+                Solo disponibles
+            </label>
+
+            <button id="limpiarFiltros" class="btn-limpiar-filtros">Limpiar filtros</button>
+        </section>
+
+        <section id="catalogo"></section>
+    </main>
+
+    <section id="nosotros" class="contenedor sombra requiere-login">
+        <h2>Acerca de nosotros</h2>
+        <p>Somos un establecimiento de venta de productos de maquillaje, skincare, accesorios y muchísimas más cositas muy variadas específicamente para las girls. Estamos encargados de garantizarte una buena compra para que te encuentres satisfecha.</p>
+        <p>Estamos comprometidos en ofrecerte gran variedad de productos de alta calidad, por lo que todos los productos son originales en su marca. Nuestro objetivo principal es que nuestras clientas se sientan satisfechas gracias a estos productos en tendencia y siempre accesibles.</p>
+        <p>Para disfrutar de un mejor servicio te invitamos a conocer el establecimiento en físico, donde podrás encontrar probadores de las distintas marcas que tenemos a tu disposición. Nos hace muy felices que estés aquí, ¡muchas gracias!</p>
+    </section>
+
+    <section id="contacto" class="contenedor sombra requiere-login">
+        <h2>Envíanos un mensaje</h2>
+        <form class="formulario" action="#" method="post">
+            <label for="nombre-contacto">Nombre</label>
+            <input type="text" id="nombre-contacto" name="nombre" placeholder="Ingresa tu nombre" required>
+
+            <label for="correo-contacto">Correo electrónico</label>
+            <input type="email" id="correo-contacto" name="correo" placeholder="Ingresa tu correo" required>
+
+            <label for="mensaje-contacto">Mensaje</label>
+            <textarea id="mensaje-contacto" name="mensaje" placeholder="Escribe tu mensaje" rows="5" required></textarea>
+
+            <button type="submit">Confirmar</button>
+        </form>
+
+        <p>No olvides seguirnos en nuestras redes sociales.</p>
+    </section>
+
+    <section class="contacto requiere-login">
+        <h2>¡Contáctanos!</h2>
+        <p>Si tienes alguna duda, comentario o sugerencia, puedes escribirnos a nuestros canales de atención:</p>
+
+        <ul>
+            <li>WhatsApp: <a href="https://wa.me/521234567890" target="_blank" rel="noopener noreferrer">+52 1 234 567 890</a></li>
+            <li>Correo: <a href="mailto:contacto@example.com">contacto@example.com</a></li>
+        </ul>
+    </section>
+
+    <button id="abrirCarrito" class="boton-carrito-flotante requiere-login">🛒 <span id="contadorFlotante">0</span></button>
+
+    <div id="overlayCarrito" class="overlay-carrito requiere-login"></div>
+
+    <aside id="panelCarrito" class="panel-carrito requiere-login">
+        <div class="panel-carrito-header">
+            <h2>Carrito</h2>
+            <button id="cerrarCarrito" class="cerrar-carrito">✕</button>
+        </div>
+
+        <div id="listaCarrito" class="lista-carrito"></div>
+
+        <div class="panel-carrito-footer">
+            <div class="carrito-total">
+                <strong>Total:</strong>
+                <span id="totalCarrito">$0.00</span>
+            </div>
+
+            <div class="nota-pago-entrega">
+                <strong>Pago:</strong> contra entrega<br>
+                <strong>Entrega:</strong> recoger en sucursal<br>
+                <strong>Sucursal:</strong> Coyotepec, Centro
+            </div>
+
+            <button id="seguirComprando" class="btn-seguir">Seguir comprando</button>
+            <button id="finalizarPedido" class="btn-finalizar">Finalizar pedido</button>
+            <button id="vaciarCarrito" class="btn-vaciar">Vaciar carrito</button>
+        </div>
+    </aside>
+
+    <script src="script_tienda_belleza.js?v=20260606-pedidos"></script>
+</body>
+</html>
